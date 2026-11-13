@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.Cs481FinalProject" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

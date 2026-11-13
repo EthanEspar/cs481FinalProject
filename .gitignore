@@ -1,0 +1,8 @@
+.gradle
+/build
+/app/build
+!build.gradle.kts
+local.properties
+.DS_Store
+.idea/
+.vscode/
