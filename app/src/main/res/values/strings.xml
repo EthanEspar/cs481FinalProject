@@ -1,3 +1,10 @@
 <resources>
-    <string name="app_name">CS481 Final Project</string>
+    <string name="app_name">Currency Converter</string>
+    <string name="title_currency_converter">Currency Converter</string>
+    <string name="label_amount">Amount</string>
+    <string name="label_from">From</string>
+    <string name="label_to">To</string>
+    <string name="btn_convert">Convert</string>
+    <string name="hint_enter_amount">Enter amount (e.g. 100)</string>
+    <string name="error_invalid_amount">Please enter a valid amount</string>
 </resources>
