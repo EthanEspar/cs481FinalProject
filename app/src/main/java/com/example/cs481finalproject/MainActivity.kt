@@ -37,9 +37,26 @@ class MainActivity : AppCompatActivity() {
         setupSpinners()
         setupListeners()
 
-        // Prefill default conversion
-        binding.etAmount.setText("100")
-        convertCurrency()
+        // saves the instance state for phone rotations
+        // null check if there's no saved conversions(fresh screen)
+        if (savedInstanceState == null){
+            binding.etAmount.setText("100") // start with default amount of 100
+            convertCurrency()   // shows default USD to EUR result
+        }
+        // saved values from previous screen
+        else {
+            binding.tvResultLabel.text = savedInstanceState.getString("resultLabel") // restores original amount
+            binding.tvResultValue.text = savedInstanceState.getString("resultValue") // restores converted amount
+            binding.tvRateDetail.text = savedInstanceState.getString("rateDetail") // restores exchange rate used
+        }
+    }
+
+    // called when saving screen's current state
+    override fun onSaveInstanceState(outState: Bundle){
+        super.onSaveInstanceState(outState) // saves the amount field and dropdown selection
+        outState.putString("resultLabel", binding.tvResultLabel.text.toString())    // saves result
+        outState.putString("resultValue", binding.tvResultValue.text.toString())     // saves converted amount
+        outState.putString("rateDetail", binding.tvRateDetail.text.toString())    // saves exchange rate amount
     }
 
     private fun setupSpinners() {
