@@ -23,6 +23,16 @@ class MainActivity : AppCompatActivity(), CurrencyView {
         setupSpinners()
         setupListeners()
 
+        // Load exchange rates (only makes API request if not already fetched today)
+        controller.loadRates(this) {
+            // Re-perform conversion with updated exchange rates
+            controller.performConversion(
+                binding.etAmount.text?.toString(),
+                binding.spinnerFrom.selectedItemPosition,
+                binding.spinnerTo.selectedItemPosition
+            )
+        }
+
         // Saves the instance state for phone rotations
         // Null check if there's no saved conversions (fresh screen)
         if (savedInstanceState == null) {

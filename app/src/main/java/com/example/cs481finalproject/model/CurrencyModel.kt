@@ -4,7 +4,7 @@ import java.util.Locale
 
 class CurrencyModel {
 
-    val currencies: List<Currency> = listOf(
+    var currencies: List<Currency> = listOf(
         Currency("USD", "US Dollar", "$", 1.0),
         Currency("EUR", "Euro", "€", 0.92),
         Currency("GBP", "British Pound", "£", 0.79),
@@ -18,6 +18,21 @@ class CurrencyModel {
         Currency("BRL", "Brazilian Real", "R$", 5.15),
         Currency("KRW", "South Korean Won", "₩", 1365.0)
     )
+        private set
+
+    /**
+     * Updates rates for the currencies present in the project.
+     */
+    fun updateRates(newRates: Map<String, Double>) {
+        currencies = currencies.map { currency ->
+            val updatedRate = newRates[currency.code]
+            if (updatedRate != null && updatedRate > 0) {
+                currency.copy(rateToUsd = updatedRate)
+            } else {
+                currency
+            }
+        }
+    }
 
     fun convert(amount: Double, fromCurrency: Currency, toCurrency: Currency): ConversionResult {
         val exchangeRate = toCurrency.rateToUsd / fromCurrency.rateToUsd
