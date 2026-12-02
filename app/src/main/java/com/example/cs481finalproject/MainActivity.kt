@@ -1,114 +1,50 @@
 package com.example.cs481finalproject
 
+import android.content.res.Resources
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.viewpager2.widget.ViewPager2
 import com.example.cs481finalproject.controller.CurrencyController
 import com.example.cs481finalproject.databinding.ActivityMainBinding
 import com.example.cs481finalproject.model.ConversionResult
 import com.example.cs481finalproject.view.CurrencyView
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 
-class MainActivity : AppCompatActivity(), CurrencyView {
+class MainActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityMainBinding
-    private lateinit var controller: CurrencyController
+    private lateinit var tabLayout: TabLayout
+    private lateinit var viewPager: ViewPager2
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-
-        controller = CurrencyController(this)
-
-        setupSpinners()
-        setupListeners()
-
-        // Load exchange rates (only makes API request if not already fetched today)
-        controller.loadRates(this) {
-            // Re-perform conversion with updated exchange rates
-            controller.performConversion(
-                binding.etAmount.text?.toString(),
-                binding.spinnerFrom.selectedItemPosition,
-                binding.spinnerTo.selectedItemPosition
-            )
+        setContentView(R.layout.activity_main)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
 
-        // Saves the instance state for phone rotations
-        // Null check if there's no saved conversions (fresh screen)
-        if (savedInstanceState == null) {
-            binding.etAmount.setText("100") // Start with default amount of 100
-            controller.performConversion(
-                binding.etAmount.text?.toString(),
-                binding.spinnerFrom.selectedItemPosition,
-                binding.spinnerTo.selectedItemPosition
-            ) // Shows default USD to EUR result
-        } else {
-            // Restores saved values from previous screen rotation
-            binding.tvResultLabel.text = savedInstanceState.getString("resultLabel")
-            binding.tvResultValue.text = savedInstanceState.getString("resultValue")
-            binding.tvRateDetail.text = savedInstanceState.getString("rateDetail")
-        }
-    }
+        // based on https://www.geeksforgeeks.org/android/how-to-implement-tablayout-with-icon-in-android/
+        // Initialize views
+        tabLayout = findViewById(R.id.tab_layout) // shows the tabs/titles
+        viewPager = findViewById(R.id.view_pager) // shows the fragments for each tab
 
-    // Called when saving screen's current state (e.g., orientation change)
-    override fun onSaveInstanceState(outState: Bundle) {
-        super.onSaveInstanceState(outState)
-        outState.putString("resultLabel", binding.tvResultLabel.text.toString())
-        outState.putString("resultValue", binding.tvResultValue.text.toString())
-        outState.putString("rateDetail", binding.tvRateDetail.text.toString())
-    }
+        // get tabs and tab titles
+        val res: Resources = resources
+        val tabTitles = res.getStringArray(R.array.tab_titles)
+        val tabFrags = listOf(CurrencyTab(), WeatherTab(), NewsTab())
 
-    private fun setupSpinners() {
-        val adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_spinner_dropdown_item,
-            controller.currencies
-        )
+        // Set up ViewPager2 with the adapter
+        viewPager.adapter = ViewPagerAdapter(this, tabFrags)
 
-        binding.spinnerFrom.adapter = adapter
-        binding.spinnerTo.adapter = adapter
-
-        // Set default selections: USD (0) -> EUR (1)
-        binding.spinnerFrom.setSelection(0)
-        binding.spinnerTo.setSelection(1)
-    }
-
-    private fun setupListeners() {
-        binding.btnConvert.setOnClickListener {
-            controller.performConversion(
-                binding.etAmount.text?.toString(),
-                binding.spinnerFrom.selectedItemPosition,
-                binding.spinnerTo.selectedItemPosition
-            )
-        }
-
-        binding.btnSwap.setOnClickListener {
-            controller.swapCurrencies(
-                binding.spinnerFrom.selectedItemPosition,
-                binding.spinnerTo.selectedItemPosition,
-                binding.etAmount.text?.toString()
-            )
-        }
-    }
-
-    // --- CurrencyView Implementation ---
-
-    override fun showResult(result: ConversionResult) {
-        binding.tvResultLabel.text = "${result.formattedInput} ="
-        binding.tvResultValue.text = result.formattedResult
-        binding.tvRateDetail.text = result.rateDetail
-    }
-
-    override fun showError(errorMessage: String) {
-        binding.amountInputLayout.error = errorMessage
-    }
-
-    override fun clearError() {
-        binding.amountInputLayout.error = null
-    }
-
-    override fun updateSpinnerSelections(fromPosition: Int, toPosition: Int) {
-        binding.spinnerFrom.setSelection(fromPosition)
-        binding.spinnerTo.setSelection(toPosition)
+        // Connect the TabLayout with the ViewPager2 using a TabLayoutMediator
+        TabLayoutMediator(tabLayout, viewPager) { tab, position ->
+            tab.text = tabTitles[position]
+//            tab.icon = ContextCompat.getDrawable(this, tabIcons[position])
+        }.attach()
     }
 }
