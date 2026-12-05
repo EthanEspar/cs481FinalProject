@@ -1,5 +1,6 @@
 package com.example.cs481finalproject
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
@@ -7,16 +8,31 @@ import com.example.cs481finalproject.controller.CurrencyController
 import com.example.cs481finalproject.databinding.ActivityMainBinding
 import com.example.cs481finalproject.model.ConversionResult
 import com.example.cs481finalproject.view.CurrencyView
+import com.example.cs481finalproject.repository.AccountRepository
 
 class MainActivity : AppCompatActivity(), CurrencyView {
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var controller: CurrencyController
+    private val accountRepository = AccountRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        // Only logged-in users may see the converter
+        if (!accountRepository.isLoggedIn(this)) {
+            goToLogin()
+            return
+        }
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.tvWelcome.text = getString(R.string.welcome_user, accountRepository.getLoggedInUser(this))
+        binding.btnLogout.setOnClickListener {
+            accountRepository.logout(this)
+            goToLogin()
+        }
 
         controller = CurrencyController(this)
 
@@ -56,6 +72,13 @@ class MainActivity : AppCompatActivity(), CurrencyView {
         outState.putString("resultLabel", binding.tvResultLabel.text.toString())
         outState.putString("resultValue", binding.tvResultValue.text.toString())
         outState.putString("rateDetail", binding.tvRateDetail.text.toString())
+    }
+
+    private fun goToLogin() {
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 
     private fun setupSpinners() {
