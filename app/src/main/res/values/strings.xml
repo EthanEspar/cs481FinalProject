@@ -7,6 +7,18 @@
     <string name="btn_convert">Convert</string>
     <string name="hint_enter_amount">Enter amount (e.g. 100)</string>
     <string name="error_invalid_amount">Please enter a valid amount</string>
+    <string name="subtitle_fast_amp_simple_exchange_rates"><![CDATA[Fast & Simple Exchange Rates]]></string>
+    <string name="label_converted_amount">Converted Amount</string>
+    <string name="result_default_text">---</string>
+    <string name="label_tip_select_currencies_and_tap_convert">Select currencies and tap Convert</string>
+
+    <string-array name="tab_titles">
+        <item>Currency</item>
+        <item>Weather</item>
+        <item>Local News</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="subtitle_converter">Fast &amp; Simple Exchange Rates</string>
     <string name="label_converted_amount">Converted Amount</string>
     <string name="placeholder_result">---</string>
