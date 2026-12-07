@@ -4,6 +4,8 @@ import android.content.res.Resources
 import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,6 +22,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tabLayout: TabLayout
     private lateinit var viewPager: ViewPager2
+    private val accountRepository = AccountRepository()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,6 +31,20 @@ class MainActivity : AppCompatActivity() {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+
+        // Only logged-in users may see the converter
+        if (!accountRepository.isLoggedIn(this)) {
+            goToLogin()
+            return
+        }
+
+        val tvWelcome = findViewById<TextView>(R.id.tvWelcome)
+        val btnLogout = findViewById<Button>(R.id.btnLogout)
+        tvWelcome.text = getString(R.string.welcome_user, accountRepository.getLoggedInUser(this))
+        btnLogout.setOnClickListener {
+            accountRepository.logout(this)
+            goToLogin()
         }
 
         // based on https://www.geeksforgeeks.org/android/how-to-implement-tablayout-with-icon-in-android/
@@ -48,5 +65,12 @@ class MainActivity : AppCompatActivity() {
             tab.text = tabTitles[position]
 //            tab.icon = ContextCompat.getDrawable(this, tabIcons[position])
         }.attach()
+    }
+
+    private fun goToLogin() {
+        val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+        startActivity(intent)
+        finish()
     }
 }
