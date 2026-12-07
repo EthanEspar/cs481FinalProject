@@ -1,6 +1,7 @@
 package com.example.cs481finalproject
 
 import android.content.res.Resources
+import android.content.Intent
 import android.os.Bundle
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AppCompatActivity
@@ -13,6 +14,7 @@ import com.example.cs481finalproject.model.ConversionResult
 import com.example.cs481finalproject.view.CurrencyView
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import com.example.cs481finalproject.repository.AccountRepository
 
 class MainActivity : AppCompatActivity() {
 
