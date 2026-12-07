@@ -49,8 +49,7 @@ class MainActivity : AppCompatActivity(), CurrencyView {
             )
         }
 
-        // Saves the instance state for phone rotations
-        // Null check if there's no saved conversions (fresh screen)
+        // Fresh screen vs. recreated after a configuration change (e.g., rotation)
         if (savedInstanceState == null) {
             binding.etAmount.setText("100") // Start with default amount of 100
             controller.performConversion(
@@ -59,19 +58,42 @@ class MainActivity : AppCompatActivity(), CurrencyView {
                 binding.spinnerTo.selectedItemPosition
             ) // Shows default USD to EUR result
         } else {
-            // Restores saved values from previous screen rotation
-            binding.tvResultLabel.text = savedInstanceState.getString("resultLabel")
-            binding.tvResultValue.text = savedInstanceState.getString("resultValue")
-            binding.tvRateDetail.text = savedInstanceState.getString("rateDetail")
+            restoreState(savedInstanceState)
         }
     }
 
     // Called when saving screen's current state (e.g., orientation change)
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        outState.putString("resultLabel", binding.tvResultLabel.text.toString())
-        outState.putString("resultValue", binding.tvResultValue.text.toString())
-        outState.putString("rateDetail", binding.tvRateDetail.text.toString())
+        // Activity may have redirected to login before the layout was created
+        if (!::binding.isInitialized) return
+
+        outState.putString(KEY_AMOUNT, binding.etAmount.text?.toString())
+        outState.putInt(KEY_FROM_POSITION, binding.spinnerFrom.selectedItemPosition)
+        outState.putInt(KEY_TO_POSITION, binding.spinnerTo.selectedItemPosition)
+        outState.putString(KEY_RESULT_LABEL, binding.tvResultLabel.text.toString())
+        outState.putString(KEY_RESULT_VALUE, binding.tvResultValue.text.toString())
+        outState.putString(KEY_RATE_DETAIL, binding.tvRateDetail.text.toString())
+    }
+
+    // Restores everything saved in onSaveInstanceState so the screen looks the same after rotating
+    private fun restoreState(state: Bundle) {
+        binding.etAmount.setText(state.getString(KEY_AMOUNT, ""))
+        binding.spinnerFrom.setSelection(state.getInt(KEY_FROM_POSITION, 0))
+        binding.spinnerTo.setSelection(state.getInt(KEY_TO_POSITION, 1))
+        binding.tvResultLabel.text = state.getString(KEY_RESULT_LABEL)
+        binding.tvResultValue.text = state.getString(KEY_RESULT_VALUE)
+        binding.tvRateDetail.text = state.getString(KEY_RATE_DETAIL)
+    }
+
+    companion object {
+        // Bundle keys for saving/restoring state across configuration changes
+        private const val KEY_AMOUNT = "amount"
+        private const val KEY_FROM_POSITION = "fromPosition"
+        private const val KEY_TO_POSITION = "toPosition"
+        private const val KEY_RESULT_LABEL = "resultLabel"
+        private const val KEY_RESULT_VALUE = "resultValue"
+        private const val KEY_RATE_DETAIL = "rateDetail"
     }
 
     private fun goToLogin() {
@@ -117,7 +139,7 @@ class MainActivity : AppCompatActivity(), CurrencyView {
     // --- CurrencyView Implementation ---
 
     override fun showResult(result: ConversionResult) {
-        binding.tvResultLabel.text = "${result.formattedInput} ="
+        binding.tvResultLabel.text = getString(R.string.result_label_format, result.formattedInput)
         binding.tvResultValue.text = result.formattedResult
         binding.tvRateDetail.text = result.rateDetail
     }

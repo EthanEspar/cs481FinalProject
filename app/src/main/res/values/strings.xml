@@ -7,6 +7,14 @@
     <string name="btn_convert">Convert</string>
     <string name="hint_enter_amount">Enter amount (e.g. 100)</string>
     <string name="error_invalid_amount">Please enter a valid amount</string>
+    <string name="subtitle_converter">Fast &amp; Simple Exchange Rates</string>
+    <string name="label_converted_amount">Converted Amount</string>
+    <string name="placeholder_result">---</string>
+    <string name="hint_select_currencies">Select currencies and tap Convert</string>
+    <!-- Read aloud by screen readers (TalkBack) for the icon-only swap button -->
+    <string name="cd_swap_currencies">Swap currencies</string>
+    <!-- Shown above the result, e.g. "$ 100.00 USD =" -->
+    <string name="result_label_format">%1$s =</string>
 
     <string name="subtitle_login">Log in to continue</string>
     <string name="title_create_account">Create Account</string>

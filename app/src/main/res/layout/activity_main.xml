@@ -51,7 +51,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Fast &amp; Simple Exchange Rates"
+                    android:text="@string/subtitle_converter"
                     android:textColor="#BBDEFB"
                     android:textSize="14sp"
                     android:layout_marginTop="4dp" />
@@ -141,6 +141,7 @@
                     <!-- Swap Button -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSwap"
+                        android:contentDescription="@string/cd_swap_currencies"
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton.Icon"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
@@ -222,7 +223,7 @@
                     android:id="@+id/tvResultLabel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Converted Amount"
+                    android:text="@string/label_converted_amount"
                     android:textSize="14sp"
                     android:textColor="#757575" />
 
@@ -230,7 +231,7 @@
                     android:id="@+id/tvResultValue"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="---"
+                    android:text="@string/placeholder_result"
                     android:textSize="28sp"
                     android:textStyle="bold"
                     android:textColor="#1E88E5"
@@ -241,7 +242,7 @@
                     android:id="@+id/tvRateDetail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Select currencies and tap Convert"
+                    android:text="@string/hint_select_currencies"
                     android:textSize="13sp"
                     android:textColor="#9E9E9E"
                     android:layout_marginTop="8dp"
