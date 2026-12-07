@@ -36,4 +36,9 @@
     <string name="link_go_to_register">Don\'t have an account? Sign up</string>
     <string name="link_go_to_login">Already have an account? Log in</string>
     <string name="welcome_user">Hello, %1$s</string>
+    <string name="title_daily_forecast">Daily Forecast</string>
+    <string name="title_weekly_forecast">Weekly Forecast</string>
+    <string name="title_weather">Weather</string>
+    <string name="location_name">location name</string>
+    <string name="title_local_news">Local News</string>
 </resources>
