@@ -1,17 +1,16 @@
 package com.example.cs481finalproject
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
+import android.widget.Toast
+import androidx.fragment.app.Fragment
 import com.example.cs481finalproject.controller.CurrencyController
-import com.example.cs481finalproject.databinding.ActivityMainBinding
 import com.example.cs481finalproject.databinding.FragmentCurrencyTabBinding
 import com.example.cs481finalproject.model.ConversionResult
 import com.example.cs481finalproject.view.CurrencyView
-import kotlin.toString
 
 class CurrencyTab : Fragment(), CurrencyView {
     private lateinit var binding: FragmentCurrencyTabBinding
@@ -30,7 +29,6 @@ class CurrencyTab : Fragment(), CurrencyView {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = FragmentCurrencyTabBinding.inflate(layoutInflater)
-//        setContentView(binding.root)
 
         controller = CurrencyController(this)
 
@@ -58,23 +56,18 @@ class CurrencyTab : Fragment(), CurrencyView {
         } else {
             restoreState(savedInstanceState)
         }
-
-//        return binding.root
     }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-//        return inflater.inflate(R.layout.fragment_currency_tab, container, false)
+    ): View {
         return binding.root
     }
 
     // Called when saving screen's current state (e.g., orientation change)
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        // Activity may have redirected to login before the layout was created
         if (!::binding.isInitialized) return
 
         outState.putString(KEY_AMOUNT, binding.etAmount.text?.toString())
@@ -117,6 +110,21 @@ class CurrencyTab : Fragment(), CurrencyView {
                 binding.spinnerFrom.selectedItemPosition,
                 binding.spinnerTo.selectedItemPosition
             )
+        }
+
+        binding.btnSaveConversion.setOnClickListener {
+            controller.saveCurrentConversion(
+                binding.root.context,
+                binding.etAmount.text?.toString(),
+                binding.spinnerFrom.selectedItemPosition,
+                binding.spinnerTo.selectedItemPosition
+            ) { success ->
+                if (success) {
+                    Toast.makeText(context, "Conversion saved to history!", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(context, "Failed to save conversion.", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
 
         binding.btnSwap.setOnClickListener {

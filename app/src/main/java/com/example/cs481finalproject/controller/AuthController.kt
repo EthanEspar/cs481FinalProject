@@ -49,6 +49,7 @@ class AuthController (
             when(result) {
                 LoginResult.SUCCESS -> view.onAuthSuccess(username)
                 LoginResult.INVALID_CREDENTIALS -> view.showPasswordError("Incorrect username or password")
+                LoginResult.ERROR -> view.showPasswordError("Error connecting to server. Please try again.")
             }
         }
     }
@@ -90,6 +91,8 @@ class AuthController (
                 RegisterResult.SUCCESS -> view.onAuthSuccess(username)
                 RegisterResult.USERNAME_TAKEN ->
                     view.showUsernameError("That username is already taken")
+                RegisterResult.ERROR ->
+                    view.showUsernameError("Error connecting to server. Please try again.")
             }
         }
     }

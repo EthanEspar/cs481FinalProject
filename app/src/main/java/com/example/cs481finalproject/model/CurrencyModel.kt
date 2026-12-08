@@ -2,8 +2,14 @@ package com.example.cs481finalproject.model
 
 import java.util.Locale
 
+/**
+ * Model class holding supported currencies and executing conversion math calculations in MVC architecture.
+ */
 class CurrencyModel {
 
+    /**
+     * List of tracked currencies supported by the application.
+     */
     var currencies: List<Currency> = listOf(
         Currency("USD", "US Dollar", "$", 1.0),
         Currency("EUR", "Euro", "€", 0.92),
@@ -21,7 +27,7 @@ class CurrencyModel {
         private set
 
     /**
-     * Updates rates for the currencies present in the project.
+     * Updates rates for tracked currencies present in the project.
      */
     fun updateRates(newRates: Map<String, Double>) {
         currencies = currencies.map { currency ->
@@ -34,6 +40,9 @@ class CurrencyModel {
         }
     }
 
+    /**
+     * Performs calculation to convert an amount between two currencies.
+     */
     fun convert(amount: Double, fromCurrency: Currency, toCurrency: Currency): ConversionResult {
         val exchangeRate = toCurrency.rateToUsd / fromCurrency.rateToUsd
         val convertedAmount = amount * exchangeRate

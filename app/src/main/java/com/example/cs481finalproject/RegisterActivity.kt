@@ -9,10 +9,14 @@ import com.example.cs481finalproject.controller.AuthController
 import com.example.cs481finalproject.databinding.ActivityRegisterBinding
 import com.example.cs481finalproject.view.AuthView
 
+/**
+ * Register activity presenting user account creation form in MVC architecture.
+ * Implements AuthView and delegates account registration to AuthController.
+ */
 class RegisterActivity : AppCompatActivity(), AuthView {
 
     private lateinit var binding: ActivityRegisterBinding
-    private lateinit var controller : AuthController
+    private lateinit var controller: AuthController
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,7 +28,7 @@ class RegisterActivity : AppCompatActivity(), AuthView {
         binding.btnRegister.setOnClickListener { attemptRegister() }
 
         binding.etConfirmPassword.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE){
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
                 attemptRegister()
                 true
             } else false
@@ -34,10 +38,12 @@ class RegisterActivity : AppCompatActivity(), AuthView {
     }
 
     private fun attemptRegister() {
-        controller.register(this,
+        controller.register(
+            this,
             binding.etUsername.text?.toString(),
             binding.etPassword.text?.toString(),
-            binding.etConfirmPassword.text?.toString())
+            binding.etConfirmPassword.text?.toString()
+        )
     }
 
     override fun onDestroy() {
@@ -45,7 +51,7 @@ class RegisterActivity : AppCompatActivity(), AuthView {
         controller.cancel()
     }
 
-    // AuthView Implementation
+    // --- AuthView Implementation ---
 
     override fun showUsernameError(message: String) {
         binding.usernameInputLayout.error = message
@@ -70,7 +76,6 @@ class RegisterActivity : AppCompatActivity(), AuthView {
         binding.btnRegister.isEnabled = !isLoading
     }
 
-    // Account created and logged in -> go to the converter
     override fun onAuthSuccess(username: String) {
         val intent = Intent(this, MainActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK

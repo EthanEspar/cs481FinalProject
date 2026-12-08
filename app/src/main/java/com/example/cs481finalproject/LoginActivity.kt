@@ -8,41 +8,51 @@ import com.example.cs481finalproject.controller.AuthController
 import com.example.cs481finalproject.databinding.ActivityLoginBinding
 import com.example.cs481finalproject.view.AuthView
 
-class LoginActivity : AppCompatActivity(), AuthView{
+/**
+ * Login activity presenting username and password input in MVC architecture.
+ * Implements AuthView and delegates authentication work to AuthController.
+ */
+class LoginActivity : AppCompatActivity(), AuthView {
+
     private lateinit var binding: ActivityLoginBinding
     private lateinit var controller: AuthController
 
-    override fun onCreate(savedInstantState: Bundle?){
-        super<AppCompatActivity>.onCreate(savedInstantState)
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
         controller = AuthController(this)
 
-        //Already logged in from a previous session keeps you signed in
-        if (controller.isLoggedIn(this)){
+        // Redirect to main activity if already logged in
+        if (controller.isLoggedIn(this)) {
             goToMain()
             return
         }
+
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         binding.btnLogin.setOnClickListener { attemptLogin() }
+
         binding.etPassword.setOnEditorActionListener { _, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_DONE){
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
                 attemptLogin()
                 true
             } else false
         }
+
         binding.tvGoToRegister.setOnClickListener {
             startActivity(Intent(this, RegisterActivity::class.java))
         }
     }
 
     private fun attemptLogin() {
-        controller.login(this,
+        controller.login(
+            this,
             binding.etUsername.text?.toString(),
-            binding.etPassword.text?.toString())
+            binding.etPassword.text?.toString()
+        )
     }
 
-    private fun goToMain(){
+    private fun goToMain() {
         val intent = Intent(this, MainActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         startActivity(intent)
@@ -54,9 +64,9 @@ class LoginActivity : AppCompatActivity(), AuthView{
         controller.cancel()
     }
 
-    // AuthView Implementation
+    // --- AuthView Implementation ---
 
-    override fun showUsernameError(message: String){
+    override fun showUsernameError(message: String) {
         binding.usernameInputLayout.error = message
     }
 
@@ -65,7 +75,7 @@ class LoginActivity : AppCompatActivity(), AuthView{
     }
 
     override fun showConfirmPasswordError(message: String) {
-        // No confirm-password field on the login screen
+        // No confirm password field on login screen
     }
 
     override fun clearErrors() {

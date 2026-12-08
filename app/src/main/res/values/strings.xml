@@ -5,6 +5,7 @@
     <string name="label_from">From</string>
     <string name="label_to">To</string>
     <string name="btn_convert">Convert</string>
+    <string name="btn_save_conversion">Save Conversion</string>
     <string name="hint_enter_amount">Enter amount (e.g. 100)</string>
     <string name="error_invalid_amount">Please enter a valid amount</string>
     <string name="label_converted_amount">Converted Amount</string>
@@ -13,10 +14,10 @@
 
     <string-array name="tab_titles">
         <item>Currency</item>
-        <item>Weather</item>
-        <item>Local News</item>
+        <item>History</item>
+        <item>Receipts</item>
     </string-array>
-    <string name="subtitle_converter">Fast &amp; Simple Exchange Rates</string>
+    <string name="subtitle_converter">Fast, Simple, Live Exchange Rates</string>
     <string name="placeholder_result">---</string>
     <string name="hint_select_currencies">Select currencies and tap Convert</string>
     <!-- Read aloud by screen readers (TalkBack) for the icon-only swap button -->
