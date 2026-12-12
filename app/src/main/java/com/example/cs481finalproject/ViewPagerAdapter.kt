@@ -5,7 +5,7 @@ import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
 /**
- * Adapter managing the tab fragments (CurrencyTab, HistoryTab, ReceiptsTab) for ViewPager2 in MVC architecture.
+ * ViewPager2 adapter managing the application's top navigation tabs.
  */
 class ViewPagerAdapter(
     activity: FragmentActivity,

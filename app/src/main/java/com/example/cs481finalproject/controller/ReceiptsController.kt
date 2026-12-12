@@ -7,7 +7,7 @@ import java.io.File
 import java.io.FileOutputStream
 
 /**
- * Controller handling business logic for storing, reading, and deleting receipt photos in MVC architecture.
+ * Controller managing internal file storage operations for receipt images.
  */
 class ReceiptsController(
     private val view: ReceiptsView

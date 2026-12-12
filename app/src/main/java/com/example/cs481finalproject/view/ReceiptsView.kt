@@ -3,7 +3,7 @@ package com.example.cs481finalproject.view
 import java.io.File
 
 /**
- * View interface for displaying receipt photos in MVC architecture.
+ * View interface for displaying receipt photos.
  */
 interface ReceiptsView {
     /**

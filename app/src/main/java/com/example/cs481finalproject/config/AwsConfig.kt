@@ -21,12 +21,12 @@ object AwsConfig {
     /**
      * AWS Access Key ID (replace with your AWS IAM Access Key ID).
      */
-    const val AWS_ACCESS_KEY_ID = "in disc"
+    const val AWS_ACCESS_KEY_ID = "enter your key"
 
     /**
      * AWS Secret Access Key (replace with your AWS IAM Secret Access Key).
      */
-    const val AWS_SECRET_ACCESS_KEY = "in disc"
+    const val AWS_SECRET_ACCESS_KEY = "enter your key"
 
     /**
      * AWS Cognito Identity Pool ID (Optional alternative to static keys, e.g. "us-east-1:xxxx-xxxx-xxxx").

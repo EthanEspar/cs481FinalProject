@@ -15,8 +15,8 @@ import com.example.cs481finalproject.view.ReceiptsView
 import java.io.File
 
 /**
- * Fragment representing the Receipt Photos tab in MVC architecture.
- * Implements ReceiptsView and delegates photo storage operations to ReceiptsController.
+ * Fragment managing purchase receipt photo capture and display.
+ * Implements ReceiptsView and delegates file storage operations to ReceiptsController.
  */
 class ReceiptsTab : Fragment(), ReceiptsView {
 

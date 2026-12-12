@@ -11,7 +11,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Controller handling business logic for conversion history operations in MVC architecture.
+ * Controller managing data flow and background queries for user conversion history.
  */
 class HistoryController(
     private val view: HistoryView,

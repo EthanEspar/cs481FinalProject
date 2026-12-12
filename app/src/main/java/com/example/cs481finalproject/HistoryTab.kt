@@ -12,8 +12,8 @@ import com.example.cs481finalproject.model.ConversionHistoryEntity
 import com.example.cs481finalproject.view.HistoryView
 
 /**
- * Fragment representing the Conversion History tab in MVC architecture.
- * Implements HistoryView and delegates database operations to HistoryController.
+ * Fragment displaying the user's conversion history.
+ * Implements HistoryView and delegates database queries to HistoryController.
  */
 class HistoryTab : Fragment(), HistoryView {
 

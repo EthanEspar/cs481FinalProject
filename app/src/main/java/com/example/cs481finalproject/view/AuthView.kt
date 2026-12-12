@@ -1,7 +1,7 @@
 package com.example.cs481finalproject.view
 
 /**
- * View interface for authentication screens (LoginActivity and RegisterActivity) in MVC architecture.
+ * View interface for authentication screens (LoginActivity and RegisterActivity).
  */
 interface AuthView {
     fun showUsernameError(message: String)
